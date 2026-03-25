@@ -1,0 +1,11 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Resumen de la sesi\'on}{2}{section.1}%
+\contentsline {section}{\numberline {2}Bloque 1 --- Contexto y motivaci\'on \textnormal {\small (15 min)}}{2}{section.2}%
+\contentsline {section}{\numberline {3}Bloque 2 --- Vocabulario esencial \textnormal {\small (10 min)}}{2}{section.3}%
+\contentsline {section}{\numberline {4}Bloque 3 --- Pr\'actica guiada: Fase 1 \textnormal {\small (20 min)}}{3}{section.4}%
+\contentsline {section}{\numberline {5}Bloque 4 --- Pr\'actica semilibre: Fase 2 \textnormal {\small (20 min)}}{3}{section.5}%
+\contentsline {section}{\numberline {6}Bloque 5 --- Pr\'actica libre: Fase 3 \textnormal {\small (25--30 min)}}{4}{section.6}%
+\contentsline {section}{\numberline {7}Bloque 6 --- Cierre y reflexi\'on \textnormal {\small (10 min)}}{5}{section.7}%
+\contentsline {section}{\numberline {8}Tips para el docente}{5}{section.8}%
+\contentsline {section}{\numberline {9}Adaptaciones de duraci\'on}{5}{section.9}%
+\contentsline {section}{\numberline {10}Conceptos de ML cubiertos por fase}{6}{section.10}%

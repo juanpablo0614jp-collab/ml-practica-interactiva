@@ -1,0 +1,378 @@
+\documentclass[11pt, a4paper]{article}
+
+% ─── Paquetes ───
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+
+\geometry{margin=2.5cm}
+
+% ─── Colores ───
+\definecolor{accentgreen}{HTML}{34D399}
+\definecolor{blue}{HTML}{60A5FA}
+\definecolor{purple}{HTML}{A78BFA}
+\definecolor{warm}{HTML}{F59E0B}
+\definecolor{coral}{HTML}{FB7185}
+\definecolor{darkbg}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+
+% ─── Estilos ───
+\titleformat{\section}{\Large\bfseries\color{darkbg}}{}{0em}{}[\vspace{-0.5em}\textcolor{accentgreen}{\rule{\textwidth}{1.5pt}}]
+\titleformat{\subsection}{\large\bfseries\color{darkbg}}{}{0em}{}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=purple,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{Plan de Clase --- Machine Learning}}
+\fancyhead[R]{\small\textcolor{muted}{Clase Virtual 2026}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─── Caja para tips y momentos clave ───
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{tipbox}[1][]{
+  colback=accentgreen!5,
+  colframe=accentgreen!60,
+  fonttitle=\bfseries,
+  title=#1,
+  rounded corners,
+  boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{momentbox}[1][]{
+  colback=warm!5,
+  colframe=warm!60,
+  fonttitle=\bfseries,
+  title=#1,
+  rounded corners,
+  boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{objectivebox}[1][]{
+  colback=blue!5,
+  colframe=blue!50,
+  fonttitle=\bfseries,
+  title=#1,
+  rounded corners,
+  boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+% ═══════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Portada ───
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+
+{\Huge\bfseries Plan de Clase\par}
+\vspace{0.8cm}
+{\fontsize{28}{34}\selectfont\color{darkbg} Introducci\'on a\\Machine Learning\par}
+\vspace{1.5cm}
+{\large\color{muted} Sesi\'on pr\'actica interactiva $\cdot$ $\sim$105 minutos\par}
+\vspace{0.5cm}
+{\color{muted} Progresi\'on pedag\'ogica: \textbf{Yo hago} $\rightarrow$ \textbf{Hacemos juntos} $\rightarrow$ \textbf{T\'u haces}\par}
+
+\vspace{3cm}
+
+\begin{tcolorbox}[
+  colback=darkbg!3,
+  colframe=darkbg!30,
+  width=0.8\textwidth,
+  rounded corners,
+  boxrule=0.4pt,
+]
+\centering
+\textbf{Recursos disponibles}\\[6pt]
+\begin{tabular}{rl}
+  \textcolor{blue}{\textbullet} & \textbf{Landing page} (\texttt{/}) --- Gu\'ia te\'orica con analog\'ias y glosario \\
+  \textcolor{purple}{\textbullet} & \textbf{Laboratorio} (\texttt{/laboratorio}) --- 3 fases pr\'acticas interactivas \\
+  \textcolor{warm}{\textbullet} & \textbf{Dashboard} (\texttt{/dashboard}) --- Panel docente para revisar trabajos \\
+\end{tabular}
+\end{tcolorbox}
+
+\vfill
+{\small Clase Virtual $\cdot$ 2026}
+\end{titlepage}
+
+% ─── Índice ───
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════════════════════════════
+\section{Resumen de la sesi\'on}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{2.2cm} X >{\raggedright}p{3.2cm} >{\raggedright\arraybackslash}p{2cm}}
+\toprule
+\textbf{Tiempo} & \textbf{Bloque} & \textbf{Recurso} & \textbf{Din\'amica} \\
+\midrule
+0--15 min   & Contexto y motivaci\'on      & Landing (Hero)       & Grupal \\
+15--25 min  & Vocabulario esencial        & Landing (Glosario)   & Grupal \\
+25--45 min  & Fase 1 --- Caso guiado      & Laboratorio          & Guiada \\
+45--65 min  & Fase 2 --- Casos semilibres & Laboratorio          & Parejas \\
+65--95 min  & Fase 3 --- Caso propio      & Laboratorio          & Individual \\
+95--105 min & Cierre y reflexi\'on         & Landing (Final)      & Grupal \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 1 --- Contexto y motivaci\'on \textnormal{\small(15 min)}}
+
+\textbf{Recurso:} Landing page, secciones \emph{Hero} + \emph{``?`Qu\'e vas a aprender?''}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+5 min & \textbf{Pregunta detonadora} &
+Proyectar la landing. Preguntar al grupo: \emph{``?`C\'omo creen que Netflix sabe qu\'e recomendarles?''}. Dejar que surjan ideas (algoritmos, datos, historial). No corregir a\'un. \\
+
+5 min & \textbf{Lectura guiada de objetivos} &
+Recorrer la secci\'on ``?`Qu\'e vas a aprender?'' en pantalla. Pedir a un estudiante que lea cada objetivo en voz alta. Subrayar que \textbf{no necesitan saber programar}. \\
+
+5 min & \textbf{Analog\'ia del profesor} &
+Leer juntos la secci\'on ``Pi\'ensalo as\'i\ldots'' (el profesor que revisa 100 ex\'amenes). Conectar con la pregunta inicial: \emph{``Netflix hace lo mismo: aprende patrones de lo que ya viste.''} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{objectivebox}[Objetivo del bloque]
+Los estudiantes entienden qu\'e es Machine Learning a nivel intuitivo y pierden el miedo.
+\end{objectivebox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 2 --- Vocabulario esencial \textnormal{\small(10 min)}}
+
+\textbf{Recurso:} Landing page, secciones \emph{``Conceptos clave''} + \emph{``El rol de los datos''}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+5 min & \textbf{Glosario interactivo} &
+Proyectar la secci\'on de 8 conceptos. Hacer una ronda r\'apida: cada estudiante (o pareja) elige un t\'ermino y lo explica con sus propias palabras. El docente corrige si es necesario. \\
+
+5 min & \textbf{Datos en acci\'on} &
+Mostrar la tabla de datos de ejemplo (Horas de estudio, Asistencia, Nota previa $\rightarrow$ ?`Aprob\'o?). Preguntar: \emph{``?`Cu\'ales columnas son entradas y cu\'al es la salida?''}. Validar que entienden la diferencia. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{objectivebox}[Objetivo del bloque]
+Vocabulario compartido antes de la pr\'actica. Todos saben qu\'e es: dato, entrada, salida, etiqueta, entrenamiento, predicci\'on, error y precisi\'on.
+\end{objectivebox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 3 --- Pr\'actica guiada: Fase 1 \textnormal{\small(20 min)}}
+
+\textbf{Recurso:} Laboratorio $\rightarrow$ Fase 1 (Caso guiado)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+3 min & \textbf{Ingreso al laboratorio} &
+Cada estudiante abre \texttt{/laboratorio} en su navegador. Ingresan su nombre como ``Estudiante''. Entran a Fase~1. \\
+
+5 min & \textbf{Pasos 1--2: Observar datos} &
+Todos al mismo ritmo. El docente proyecta y avanza paso a paso. \emph{``Observen la tabla: estas 3~columnas son lo que el modelo lee. Esta \'ultima es lo que va a predecir.''} \\
+
+5 min & \textbf{Paso 3: Entrenar el modelo} &
+Click en ``Entrenar''. Mientras carga, preguntar: \emph{``?`Qu\'e creen que est\'a haciendo el modelo ahora mismo?''}. Al terminar, leer la precisi\'on juntos. \\
+
+7 min & \textbf{Pasos 4--5: Predecir y analizar} &
+Cada estudiante inventa un caso con los sliders. \emph{``Pongan un estudiante que estudia mucho pero no asiste. ?`Qu\'e predice? ?`Tiene sentido?''}. Comparar resultados entre compa\~neros. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{momentbox}[Momento clave del docente]
+Al mostrar los 3 vecinos m\'as cercanos (KNN), explicar: \emph{``El modelo no usa una f\'ormula m\'agica. Busca los 3 casos m\'as parecidos al tuyo y ve qu\'e les pas\'o a ellos.''}
+\end{momentbox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 4 --- Pr\'actica semilibre: Fase 2 \textnormal{\small(20 min)}}
+
+\textbf{Recurso:} Laboratorio $\rightarrow$ Fase 2 (Casos semilibres)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+2 min & \textbf{Instrucci\'on} &
+\emph{``Ahora van a trabajar con m\'as libertad. Elijan uno de los 4 casos. Su tarea: identificar las variables, entrenar y probar.''} \\
+
+15 min & \textbf{Trabajo aut\'onomo} &
+Los estudiantes trabajan individualmente o en parejas. El docente circula y ayuda. Puntos de atenci\'on: ?`Seleccionaron bien las variables? ?`Eligieron el tipo de aprendizaje correcto? \\
+
+3 min & \textbf{Puesta en com\'un} &
+Preguntar: \emph{``?`Qui\'en trabaj\'o con Casas? ?`Qu\'e tipo de aprendizaje usaron? ?`Y por qu\'e?''}. Hacer que un estudiante de cada caso explique. Introducir la diferencia entre clasificaci\'on, regresi\'on y clustering. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{momentbox}[Momento clave del docente]
+Cuando aparezca un caso de clustering (sin etiquetas), explicar: \emph{``Ac\'a el modelo no ten\'ia la respuesta correcta. Descubri\'o grupos por s\'i solo. Eso se llama aprendizaje no supervisado.''}
+\end{momentbox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 5 --- Pr\'actica libre: Fase 3 \textnormal{\small(25--30 min)}}
+
+\textbf{Recurso:} Laboratorio $\rightarrow$ Fase 3 (Caso propio)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+3 min & \textbf{Desaf\'io} &
+\emph{``Ahora ustedes son los ingenieros de ML. Inventen un problema que les interese: predecir si un equipo gana, el precio de algo, una categor\'ia\ldots\ lo que quieran.''} \\
+
+8 min & \textbf{Pasos 1--2: Definir problema y variables} &
+Cada estudiante define su caso. El docente puede sugerir ideas a quienes no se les ocurre nada. \\
+
+7 min & \textbf{Paso 3: Generar datos} &
+\emph{``Generen primero con 8 datos, entrenen, y anoten la precisi\'on. Despu\'es generen con 50, y despu\'es con 200. ?`Qu\'e pasa?''} \\
+
+7 min & \textbf{Pasos 4--6: Entrenar, probar y reflexionar} &
+Los estudiantes completan el ciclo completo. \\
+
+5 min & \textbf{Guardar trabajo} &
+\emph{``Hagan click en Guardar trabajo. Esto queda almacenado con su nombre.''} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{momentbox}[Momento clave del docente]
+El experimento de cantidad de datos es la lecci\'on m\'as importante de la Fase~3. Pedir que comparen los histogramas de precisi\'on: \emph{``?`Ven c\'omo sube la barra? M\'as datos = mejor modelo. Esto es una ley fundamental del ML.''}
+\end{momentbox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Bloque 6 --- Cierre y reflexi\'on \textnormal{\small(10 min)}}
+
+\textbf{Recurso:} Landing page, secci\'on \emph{``?`Qu\'e NO har\'a esta pr\'actica?''} + \emph{``Est\'as listo''}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm} >{\raggedright}p{3.5cm} X}
+\toprule
+\textbf{Tiempo} & \textbf{Actividad} & \textbf{C\'omo} \\
+\midrule
+5 min & \textbf{Reflexi\'on grupal} &
+Proyectar 3 preguntas: (1)~\emph{``?`Qu\'e aprendieron hoy que no sab\'ian?''} (2)~\emph{``?`Qu\'e les sorprendi\'o?''} (3)~\emph{``?`D\'onde ven ML en su vida diaria?''} \\
+
+3 min & \textbf{Expectativas claras} &
+Mostrar la secci\'on ``?`Qu\'e NO har\'a esta pr\'actica?'' de la landing. \emph{``Esto fue el primer paso. No son expertos en ML, pero ahora entienden la l\'ogica.''} \\
+
+2 min & \textbf{Siguiente paso} &
+Mostrar la secci\'on final de la landing. Mencionar Python + scikit-learn como camino natural. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Tips para el docente}
+
+\begin{tipbox}[Antes de la clase]
+Entrar como ``Docente'' con la clave, verificar que el dashboard funciona. Tener la URL del sitio (Vercel) lista para compartir con los estudiantes.
+\end{tipbox}
+
+\begin{tipbox}[Durante la Fase 3]
+Circular activamente. Los estudiantes que terminan r\'apido pueden ayudar a otros. Este es el momento de m\'as autonom\'ia y donde m\'as apoyo individualizado se necesita.
+\end{tipbox}
+
+\begin{tipbox}[El experimento de datos]
+Es el momento m\'as importante pedag\'ogicamente. Asegurarse de que \textbf{todos} generen al menos 2 cantidades diferentes de datos y comparen la precisi\'on resultante.
+\end{tipbox}
+
+\begin{tipbox}[Despu\'es de la clase]
+Pedir a los estudiantes que exporten sus trabajos (archivo JSON) y los env\'ien por el medio habitual. Importarlos en el dashboard (\texttt{/dashboard}) para revisar y evaluar.
+\end{tipbox}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Adaptaciones de duraci\'on}
+
+\subsection*{Versi\'on corta (60 minutos)}
+\begin{itemize}[leftmargin=1.5em]
+  \item Omitir Bloque 2 (glosario) --- integrar vocabulario sobre la marcha.
+  \item Reducir Fase 2 a una demostraci\'on r\'apida del docente (5 min en vez de 20).
+  \item Fase 3 reducida: solo definir problema + generar datos + entrenar (sin reflexi\'on extendida).
+\end{itemize}
+
+\subsection*{Versi\'on larga (150 minutos)}
+\begin{itemize}[leftmargin=1.5em]
+  \item Agregar actividad de presentaci\'on: 3--4 estudiantes explican su caso de Fase~3 al grupo (15 min).
+  \item A\~nadir un mini-debate: ``?`Qu\'e problemas \'eticos podr\'ia tener el ML?'' (10 min).
+  \item Permitir que los estudiantes completen \textbf{todos} los casos de Fase~2 en vez de solo uno.
+\end{itemize}
+
+% ═══════════════════════════════════════════════════════════════
+\section{Conceptos de ML cubiertos por fase}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{4cm} c c c}
+\toprule
+\textbf{Concepto} & \textbf{Fase 1} & \textbf{Fase 2} & \textbf{Fase 3} \\
+\midrule
+Estructura de datos            & \checkmark & \checkmark & \checkmark \\
+Entradas y salidas             & \checkmark & \checkmark & \checkmark \\
+Aprendizaje supervisado        & \checkmark & \checkmark & \checkmark \\
+Aprendizaje no supervisado     &            & \checkmark &            \\
+Clasificaci\'on                 & \checkmark & \checkmark & \checkmark \\
+Regresi\'on                     &            & \checkmark & \checkmark \\
+Clustering                     &            & \checkmark &            \\
+KNN                            & \checkmark & \checkmark & \checkmark \\
+Regresi\'on lineal              &            & \checkmark & \checkmark \\
+K-Means                        &            & \checkmark &            \\
+Precisi\'on / R\textsuperscript{2} & \checkmark & \checkmark & \checkmark \\
+Impacto de cantidad de datos   &            &            & \checkmark \\
+Dise\~no de features            &            &            & \checkmark \\
+Generaci\'on de datos sint\'eticos &          &            & \checkmark \\
+Evaluaci\'on cr\'itica del modelo & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vfill
+\begin{center}
+\textcolor{muted}{\small Clase Virtual $\cdot$ Introducci\'on a Machine Learning $\cdot$ 2026}
+\end{center}
+
+\end{document}

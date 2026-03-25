@@ -1,0 +1,47 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}?`Qu\'e es Machine Learning?}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}La idea central en una frase}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}?`D\'onde se usa Machine Learning hoy?}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}?`Qu\'e NO es Machine Learning?}{4}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Los datos: el ingrediente fundamental}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}?`Qu\'e es un dato?}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}?`C\'omo se organizan los datos para ML?}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Variables de entrada y variable de salida}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Datos de entrenamiento y datos de prueba}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Tipos de aprendizaje}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Aprendizaje supervisado}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Aprendizaje no supervisado}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Aprendizaje por refuerzo}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Resumen comparativo}{7}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Clasificaci\'on vs. Regresi\'on}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Clasificaci\'on}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Regresi\'on}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}?`C\'omo saber cu\'al usar?}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Clustering: el primo no supervisado}{8}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Resumen visual}{9}{subsection.4.5}%
+\contentsline {section}{\numberline {5}?`C\'omo aprende un modelo? El proceso de entrenamiento}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}El flujo completo}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}?`Qu\'e pasa durante el entrenamiento?}{9}{subsection.5.2}%
+\contentsline {section}{\numberline {6}KNN: tu primer algoritmo de Machine Learning}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}La idea en una frase}{10}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}?`C\'omo funciona paso a paso?}{10}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}?`Qu\'e es la K?}{10}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Ventajas y limitaciones de KNN}{11}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}?`Qu\'e significa ``escalar'' los datos?}{11}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Otros modelos populares (explicados de forma simple)}{11}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Regresi\'on Lineal}{11}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}\'Arboles de Decisi\'on}{12}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Random Forest (Bosque Aleatorio)}{12}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}K-Means (para clustering)}{12}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Redes Neuronales (menci\'on breve)}{13}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Resumen de modelos}{13}{subsection.7.6}%
+\contentsline {section}{\numberline {8}?`C\'omo saber si un modelo funciona bien?}{13}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Precisi\'on (Accuracy)}{13}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}R\textsuperscript {2} (R cuadrado)}{14}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}El error: no es un fracaso, es informaci\'on}{14}{subsection.8.3}%
+\contentsline {section}{\numberline {9}?`Por qu\'e los datos importan m\'as que el algoritmo?}{14}{section.9}%
+\contentsline {subsection}{\numberline {9.1}El experimento mental}{14}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}M\'as datos = mejores patrones}{15}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}No solo cantidad: tambi\'en calidad}{15}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Glosario completo}{16}{section.10}%
+\contentsline {section}{\numberline {11}?`Qu\'e sigue despu\'es de esta gu\'ia?}{17}{section.11}%

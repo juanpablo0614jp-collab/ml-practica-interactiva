@@ -1,0 +1,776 @@
+\documentclass[11pt, a4paper]{article}
+
+% ─── Paquetes ───
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\geometry{margin=2.5cm}
+
+% ─── Colores ───
+\definecolor{accentgreen}{HTML}{34D399}
+\definecolor{blue}{HTML}{60A5FA}
+\definecolor{purple}{HTML}{A78BFA}
+\definecolor{warm}{HTML}{F59E0B}
+\definecolor{coral}{HTML}{FB7185}
+\definecolor{darkbg}{HTML}{1A2236}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{softbg}{HTML}{F0F4F8}
+
+% ─── Estilos de secciones ───
+\titleformat{\section}{\Large\bfseries\color{darkbg}}{}{0em}{}[\vspace{-0.5em}\textcolor{accentgreen}{\rule{\textwidth}{1.5pt}}]
+\titleformat{\subsection}{\large\bfseries\color{darkbg}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{darkbg}}{}{0em}{}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=purple}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{Gu\'ia Te\'orica --- Introducci\'on a Machine Learning}}
+\fancyhead[R]{\small\textcolor{muted}{Clase Virtual 2026}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─── Cajas ───
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{conceptbox}[1][]{
+  colback=blue!5, colframe=blue!50,
+  fonttitle=\bfseries, title=#1,
+  rounded corners, boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable
+}
+
+\newtcolorbox{examplebox}[1][]{
+  colback=accentgreen!5, colframe=accentgreen!50,
+  fonttitle=\bfseries, title=#1,
+  rounded corners, boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable
+}
+
+\newtcolorbox{warningbox}[1][]{
+  colback=warm!5, colframe=warm!60,
+  fonttitle=\bfseries, title=#1,
+  rounded corners, boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable
+}
+
+\newtcolorbox{keybox}[1][]{
+  colback=purple!5, colframe=purple!50,
+  fonttitle=\bfseries, title=#1,
+  rounded corners, boxrule=0.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable
+}
+
+% ═══════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Portada ───
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\fontsize{36}{42}\selectfont\bfseries\color{darkbg} Gu\'ia Te\'orica\par}
+\vspace{0.6cm}
+{\fontsize{24}{30}\selectfont\color{darkbg} Introducci\'on a\\Machine Learning\par}
+\vspace{1.5cm}
+{\large\color{muted} Descubr\'i c\'omo una m\'aquina aprende de los datos\par}
+\vspace{0.5cm}
+{\color{muted} Sin c\'odigo. Sin matem\'aticas avanzadas. Solo l\'ogica y ejemplos.\par}
+
+\vspace{3cm}
+
+\begin{tcolorbox}[
+  colback=softbg, colframe=darkbg!30,
+  width=0.85\textwidth, rounded corners, boxrule=0.4pt,
+]
+\centering
+\textbf{?`Qu\'e vas a aprender con esta gu\'ia?}\\[8pt]
+\begin{tabular}{rl}
+  \textcolor{blue}{\textbullet} & Qu\'e es el Machine Learning y c\'omo funciona \\
+  \textcolor{blue}{\textbullet} & Qu\'e son los datos, las entradas y las salidas \\
+  \textcolor{purple}{\textbullet} & La diferencia entre supervisado y no supervisado \\
+  \textcolor{purple}{\textbullet} & Qu\'e es clasificaci\'on, regresi\'on y clustering \\
+  \textcolor{accentgreen}{\textbullet} & C\'omo funciona el algoritmo KNN paso a paso \\
+  \textcolor{accentgreen}{\textbullet} & Otros modelos populares explicados de forma simple \\
+  \textcolor{warm}{\textbullet} & C\'omo se eval\'ua si un modelo funciona bien \\
+  \textcolor{warm}{\textbullet} & Por qu\'e los datos importan m\'as que el algoritmo \\
+\end{tabular}
+\end{tcolorbox}
+
+\vfill
+{\small Clase Virtual $\cdot$ 2026}
+\end{titlepage}
+
+% ─── Índice ───
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════════════════════════════
+% PARTE 1
+% ═══════════════════════════════════════════════════════════════
+\section{?`Qu\'e es Machine Learning?}
+
+Machine Learning (aprendizaje autom\'atico) es una rama de la inteligencia artificial en la que \textbf{una computadora aprende a hacer algo a partir de ejemplos}, en lugar de que un programador le diga exactamente qu\'e hacer.
+
+En la programaci\'on tradicional, una persona escribe reglas expl\'icitas: ``si la temperatura es mayor a 30 grados, encender el ventilador''. En Machine Learning, en cambio, le damos a la computadora muchos ejemplos de situaciones pasadas y ella descubre las reglas por s\'i misma.
+
+\begin{examplebox}[Analog\'ia: el profesor y los ex\'amenes]
+Imagin\'a que un profesor te muestra 100 ex\'amenes ya calificados. Despu\'es de estudiarlos, empez\'as a notar patrones: los estudiantes que estudian m\'as horas y asisten a clase tienden a aprobar.
+
+Eso es exactamente lo que hace un modelo de Machine Learning. \textbf{Aprende patrones de los datos, no memoriza respuestas.}
+\end{examplebox}
+
+\subsection{La idea central en una frase}
+
+\begin{keybox}[Definici\'on simple]
+Machine Learning es ense\~narle a una computadora a \textbf{encontrar patrones en datos pasados} para \textbf{hacer predicciones sobre datos nuevos}.
+\end{keybox}
+
+\subsection{?`D\'onde se usa Machine Learning hoy?}
+
+Machine Learning ya est\'a en nuestra vida cotidiana, aunque no siempre lo notemos:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Netflix y Spotify:} recomiendan pel\'iculas y canciones analizando lo que viste o escuchaste antes y comparando con otros usuarios similares.
+  \item \textbf{Filtros de spam:} el correo electr\'onico aprende a distinguir mensajes leg\'itimos de spam a partir de miles de ejemplos etiquetados.
+  \item \textbf{Asistentes de voz:} Siri, Alexa y Google Assistant usan modelos que aprendieron a reconocer palabras a partir de millones de grabaciones de audio.
+  \item \textbf{Redes sociales:} el feed de Instagram o TikTok ordena el contenido seg\'un patrones de lo que te interesa.
+  \item \textbf{Autos aut\'onomos:} detectan peatones, se\~nales de tr\'ansito y otros veh\'iculos usando modelos entrenados con millones de im\'agenes.
+  \item \textbf{Medicina:} modelos que ayudan a detectar tumores en radiograf\'ias, entrenados con miles de im\'agenes m\'edicas etiquetadas por doctores.
+  \item \textbf{Bancos:} detectan transacciones fraudulentas comparando cada compra con los patrones habituales del usuario.
+\end{itemize}
+
+En todos estos casos, nadie programó regla por regla lo que el sistema debe hacer. Se le dieron datos, y el sistema aprendi\'o.
+
+\subsection{?`Qu\'e NO es Machine Learning?}
+
+Es importante aclarar lo que Machine Learning no es, para evitar confusiones:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{No es magia.} Un modelo solo puede aprender de los datos que le damos. Si los datos son malos, el modelo ser\'a malo.
+  \item \textbf{No es inteligencia general.} Un modelo que predice si un email es spam no puede reconocer fotos de gatos. Cada modelo se entrena para una tarea espec\'ifica.
+  \item \textbf{No siempre acierta.} Los modelos cometen errores. La clave es entender cu\'ando y por qu\'e se equivocan.
+  \item \textbf{No reemplaza el pensamiento humano.} Los modelos son herramientas. Las personas deciden c\'omo usarlos, qu\'e datos darles y c\'omo interpretar los resultados.
+\end{itemize}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{Los datos: el ingrediente fundamental}
+
+Sin datos, no hay Machine Learning. Los datos son la materia prima de la que un modelo aprende. Entender qu\'e son y c\'omo se organizan es el primer paso.
+
+\subsection{?`Qu\'e es un dato?}
+
+Un dato es un fragmento de informaci\'on que describe algo del mundo real. Por ejemplo:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Las horas que estudi\'o un alumno: \textbf{6 horas}
+  \item El precio de una casa: \textbf{\$85{,}000}
+  \item El color de una fruta: \textbf{rojo}
+  \item La edad de un paciente: \textbf{45 a\~nos}
+\end{itemize}
+
+Un dato solo no dice mucho. Pero cuando juntamos muchos datos organizados, empiezan a aparecer patrones.
+
+\subsection{?`C\'omo se organizan los datos para ML?}
+
+Los datos para Machine Learning se organizan en tablas, similares a una hoja de c\'alculo:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cccc}
+\toprule
+\textcolor{blue}{\textbf{Horas de estudio}} & \textcolor{blue}{\textbf{Asistencia (\%)}} & \textcolor{blue}{\textbf{Nota previa}} & \textcolor{accentgreen}{\textbf{?`Aprob\'o?}} \\
+\midrule
+6 & 85 & 7.5 & \textcolor{accentgreen}{S\'i} \\
+2 & 40 & 4.0 & \textcolor{coral}{No} \\
+8 & 95 & 8.2 & \textcolor{accentgreen}{S\'i} \\
+1 & 30 & 3.5 & \textcolor{coral}{No} \\
+5 & 70 & 6.0 & \textcolor{accentgreen}{S\'i} \\
+3 & 50 & 5.0 & \textcolor{coral}{No} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Cada \textbf{fila} es un ejemplo (un estudiante, una fruta, una casa...).
+  \item Cada \textbf{columna} es una caracter\'istica que describe ese ejemplo.
+  \item Una columna especial es la \textbf{salida}: lo que queremos predecir.
+\end{itemize}
+
+\subsection{Variables de entrada y variable de salida}
+
+Esta separaci\'on es clave en Machine Learning:
+
+\begin{conceptbox}[Variables de entrada (features)]
+Son las columnas que \textbf{describen} cada caso. Es la informaci\'on que el modelo usa para tomar decisiones. En el ejemplo: horas de estudio, asistencia, nota previa.
+
+Tambi\'en se llaman \emph{caracter\'isticas} o \emph{features} en ingl\'es.
+\end{conceptbox}
+
+\begin{conceptbox}[Variable de salida (target)]
+Es la columna que \textbf{queremos predecir}. Es el resultado esperado. En el ejemplo: si el estudiante aprob\'o o no.
+
+Tambi\'en se llama \emph{etiqueta} (label) o \emph{target}.
+\end{conceptbox}
+
+\begin{warningbox}[?`Por qu\'e es tan importante esta separaci\'on?]
+Porque define el problema entero. Las entradas son lo que el modelo \emph{lee}. La salida es lo que el modelo debe \emph{adivinar}. Si confundimos una entrada con la salida, el modelo aprender\'a algo completamente distinto a lo que queremos.
+\end{warningbox}
+
+\subsection{Datos de entrenamiento y datos de prueba}
+
+Los datos se dividen en dos grupos:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Datos de entrenamiento:} los ejemplos que el modelo usa para aprender. Cada ejemplo incluye las entradas \emph{y} la respuesta correcta. Es como un examen con las respuestas incluidas.
+  \item \textbf{Datos de prueba:} ejemplos nuevos que el modelo nunca vio. Se usan para verificar si realmente aprendi\'o algo \'util, o si solo memorizó.
+\end{enumerate}
+
+\begin{examplebox}[Analog\'ia]
+Los datos de entrenamiento son como los ejercicios pr\'acticos con solucionario. Los datos de prueba son como el examen final: no ten\'es las respuestas y ten\'es que demostrar lo que aprendiste.
+\end{examplebox}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{Tipos de aprendizaje}
+
+No todos los problemas de Machine Learning se resuelven de la misma forma. La diferencia principal depende de \textbf{si le damos al modelo las respuestas correctas o no}.
+
+\subsection{Aprendizaje supervisado}
+
+En el aprendizaje supervisado, le damos al modelo ejemplos \textbf{con la respuesta correcta incluida}. El modelo aprende la relaci\'on entre las entradas y la salida.
+
+\begin{keybox}[Definici\'on]
+Aprendizaje supervisado = le mostramos muchos ejemplos donde ya sabemos el resultado, y el modelo aprende a predecir ese resultado para casos nuevos.
+\end{keybox}
+
+Es como un estudiante que estudia con un solucionario: ve la pregunta, ve la respuesta, y despu\'es de muchos ejercicios, puede resolver preguntas nuevas sin el solucionario.
+
+\textbf{Ejemplos:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Predecir si un email es spam (la etiqueta es: spam o no spam).
+  \item Predecir el precio de una casa (la etiqueta es: el precio real).
+  \item Predecir si un tumor es benigno o maligno (la etiqueta es: el diagn\'ostico del m\'edico).
+\end{itemize}
+
+Dentro del aprendizaje supervisado hay dos grandes categor\'ias: \textbf{clasificaci\'on} y \textbf{regresi\'on}. Las veremos en detalle m\'as adelante.
+
+\subsection{Aprendizaje no supervisado}
+
+En el aprendizaje no supervisado, le damos al modelo datos \textbf{sin respuestas}. No hay etiquetas ni resultados correctos. El modelo debe descubrir patrones y estructuras por s\'i mismo.
+
+\begin{keybox}[Definici\'on]
+Aprendizaje no supervisado = el modelo busca patrones, grupos o estructuras ocultas en los datos, sin que nadie le diga qu\'e buscar.
+\end{keybox}
+
+Es como entrar a una fiesta donde no conoc\'es a nadie y empez\'as a notar que hay grupos: los que hablan de deportes, los que hablan de m\'usica, los que est\'an cerca de la comida. Nadie te dijo que esos grupos exist\'ian, pero los descubriste observando.
+
+\textbf{Ejemplos:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Agrupar clientes de una tienda seg\'un su comportamiento de compra (sin saber de antemano cu\'antos grupos hay).
+  \item Descubrir temas ocultos en miles de art\'iculos de noticias.
+  \item Detectar anomal\'ias: transacciones bancarias que no se parecen a ninguna otra.
+\end{itemize}
+
+La t\'ecnica m\'as com\'un de aprendizaje no supervisado es el \textbf{clustering} (agrupamiento), que veremos m\'as adelante.
+
+\subsection{Aprendizaje por refuerzo}
+
+Existe un tercer tipo llamado aprendizaje por refuerzo. Aqu\'i el modelo aprende \textbf{probando acciones y recibiendo recompensas o penalizaciones}. Es como entrenar a un perro: si hace algo bien, le das un premio; si no, no.
+
+\textbf{Ejemplos:} robots que aprenden a caminar, programas que aprenden a jugar ajedrez o videojuegos, autos aut\'onomos que aprenden a conducir.
+
+No profundizaremos en este tipo en esta gu\'ia, pero es importante saber que existe.
+
+\subsection{Resumen comparativo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{3.2cm} X X X}
+\toprule
+& \textbf{Supervisado} & \textbf{No supervisado} & \textbf{Por refuerzo} \\
+\midrule
+\textbf{?`Tiene respuestas?} & S\'i, los datos vienen con etiquetas & No, solo datos sin respuesta & No, aprende de recompensas \\
+\textbf{?`Qu\'e hace?} & Predice una respuesta & Descubre patrones o grupos & Aprende la mejor acci\'on \\
+\textbf{Analog\'ia} & Estudiar con solucionario & Explorar sin mapa & Aprender por ensayo y error \\
+\textbf{Ejemplo} & Predecir si aprueba & Agrupar clientes similares & Jugar ajedrez \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{Clasificaci\'on vs. Regresi\'on}
+
+Dentro del aprendizaje supervisado (donde tenemos las respuestas), el tipo de respuesta define qu\'e estamos haciendo:
+
+\subsection{Clasificaci\'on}
+
+En un problema de clasificaci\'on, la salida es una \textbf{categor\'ia}. El modelo debe decidir a cu\'al grupo pertenece cada caso.
+
+\begin{conceptbox}[Clasificaci\'on]
+La variable de salida tiene un n\'umero limitado de opciones. El modelo elige una.
+\end{conceptbox}
+
+\textbf{Ejemplos:}
+\begin{itemize}[leftmargin=1.5em]
+  \item ?`El email es \textbf{spam} o \textbf{no spam}? $\rightarrow$ 2 categor\'ias
+  \item ?`La fruta es \textbf{manzana}, \textbf{naranja} o \textbf{banana}? $\rightarrow$ 3 categor\'ias
+  \item ?`El estudiante \textbf{aprob\'o} o \textbf{no aprob\'o}? $\rightarrow$ 2 categor\'ias
+  \item ?`El paciente tiene riesgo \textbf{bajo}, \textbf{medio} o \textbf{alto}? $\rightarrow$ 3 categor\'ias
+\end{itemize}
+
+La clave: las opciones est\'an predefinidas. El modelo no inventa categor\'ias nuevas; elige entre las que ya existen.
+
+\subsection{Regresi\'on}
+
+En un problema de regresi\'on, la salida es un \textbf{n\'umero continuo}. El modelo debe predecir un valor num\'erico.
+
+\begin{conceptbox}[Regresi\'on]
+La variable de salida puede tomar cualquier valor num\'erico. El modelo calcula un n\'umero.
+\end{conceptbox}
+
+\textbf{Ejemplos:}
+\begin{itemize}[leftmargin=1.5em]
+  \item ?`Cu\'al ser\'a el \textbf{precio} de esta casa? $\rightarrow$ un n\'umero (ej: \$85{,}000)
+  \item ?`Cu\'al ser\'a la \textbf{temperatura} ma\~nana? $\rightarrow$ un n\'umero (ej: 23.5°C)
+  \item ?`Cu\'antas \textbf{unidades} se vender\'an este mes? $\rightarrow$ un n\'umero (ej: 1{,}240)
+  \item ?`Qu\'e \textbf{nota} sacar\'a este estudiante? $\rightarrow$ un n\'umero (ej: 7.8)
+\end{itemize}
+
+La clave: no hay opciones predefinidas. El resultado puede ser cualquier n\'umero dentro de un rango.
+
+\subsection{?`C\'omo saber cu\'al usar?}
+
+La regla es simple:
+
+\begin{warningbox}[Regla pr\'actica]
+\begin{itemize}[leftmargin=1.5em]
+  \item Si la respuesta es una \textbf{categor\'ia} (un nombre, un grupo, s\'i/no) $\rightarrow$ \textbf{Clasificaci\'on}
+  \item Si la respuesta es un \textbf{n\'umero} (precio, cantidad, temperatura) $\rightarrow$ \textbf{Regresi\'on}
+\end{itemize}
+\end{warningbox}
+
+\subsection{Clustering: el primo no supervisado}
+
+Cuando no tenemos etiquetas (no sabemos la respuesta correcta), podemos usar \textbf{clustering} para descubrir grupos naturales en los datos.
+
+\begin{conceptbox}[Clustering (agrupamiento)]
+El modelo analiza los datos y descubre grupos de elementos similares entre s\'i, sin que nadie le diga cu\'antos grupos hay ni c\'omo se llaman.
+\end{conceptbox}
+
+\textbf{Ejemplo:} tenemos datos de 500 clientes de una tienda (cu\'anto gastan, con qu\'e frecuencia compran, qu\'e productos eligen). Sin etiquetar a nadie, el modelo podr\'ia descubrir que hay 3 tipos de clientes: los ocasionales, los frecuentes econ\'omicos y los frecuentes premium.
+
+A diferencia de clasificaci\'on, el clustering no predice una respuesta. \textbf{Descubre estructura}.
+
+\subsection{Resumen visual}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{2.5cm} >{\centering}p{2.5cm} X X}
+\toprule
+\textbf{Tipo} & \textbf{Aprendizaje} & \textbf{Salida} & \textbf{Ejemplo} \\
+\midrule
+Clasificaci\'on & Supervisado & Categor\'ia (spam/no spam) & ?`El email es spam? \\
+Regresi\'on & Supervisado & N\'umero (85{,}000) & ?`Cu\'anto cuesta la casa? \\
+Clustering & No supervisado & Grupo (cluster 1, 2, 3...) & ?`Qu\'e tipos de clientes hay? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{?`C\'omo aprende un modelo? El proceso de entrenamiento}
+
+Entrenar un modelo es el proceso en el que la computadora analiza los datos para encontrar patrones. Veamos c\'omo funciona, paso a paso.
+
+\subsection{El flujo completo}
+
+Todo proyecto de Machine Learning sigue estos 5 pasos:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Observar los datos:} ver qu\'e informaci\'on tenemos, cu\'antos ejemplos hay, qu\'e columnas existen.
+  \item \textbf{Separar entradas y salida:} definir qu\'e lee el modelo (entradas) y qu\'e debe predecir (salida).
+  \item \textbf{Entrenar con ejemplos:} darle al modelo muchos casos con la respuesta correcta para que encuentre patrones.
+  \item \textbf{Probar con datos nuevos:} darle un caso que nunca vio y ver qu\'e predice.
+  \item \textbf{Evaluar resultados:} medir si acert\'o o fall\'o, y entender por qu\'e.
+\end{enumerate}
+
+\begin{examplebox}[El entrenamiento explicado con una analog\'ia]
+Entrenar un modelo es como prepararse para un examen:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Consegu\'is los materiales de estudio (\textbf{datos}).
+  \item Identific\'as qu\'e te van a preguntar (\textbf{entradas y salida}).
+  \item Estudi\'as muchos ejercicios resueltos (\textbf{entrenamiento}).
+  \item Hac\'es un simulacro (\textbf{predicci\'on}).
+  \item Correg\'is el simulacro para ver c\'omo te fue (\textbf{evaluaci\'on}).
+\end{enumerate}
+\end{examplebox}
+
+\subsection{?`Qu\'e pasa durante el entrenamiento?}
+
+Dependiendo del algoritmo, el modelo hace cosas distintas al entrenarse. Pero en todos los casos, la idea central es la misma:
+
+\begin{keybox}[Idea central del entrenamiento]
+El modelo busca una \textbf{relaci\'on matem\'atica} entre las entradas y la salida. Una vez que la encuentra, puede aplicarla a datos nuevos.
+\end{keybox}
+
+No necesit\'as entender las matem\'aticas. Lo importante es entender que el modelo no ``piensa'': calcula. Busca la mejor forma de conectar las entradas con la salida usando los ejemplos que le dimos.
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{KNN: tu primer algoritmo de Machine Learning}
+
+KNN (K-Nearest Neighbors, o ``K vecinos m\'as cercanos'') es uno de los algoritmos m\'as intuitivos que existen. Es perfecto para entender c\'omo funciona ML porque su l\'ogica es muy humana.
+
+\subsection{La idea en una frase}
+
+\begin{keybox}[KNN en una frase]
+Para predecir qu\'e le va a pasar a un caso nuevo, KNN busca los casos m\'as parecidos que ya conoce y ve qu\'e les pas\'o a ellos.
+\end{keybox}
+
+\subsection{?`C\'omo funciona paso a paso?}
+
+Supongamos que queremos predecir si un estudiante va a aprobar o no. Tenemos datos de estudiantes anteriores.
+
+\textbf{Paso 1: Recibir el caso nuevo.}\\
+Llega un nuevo estudiante: estudi\'o 5 horas, tiene 75\% de asistencia y su nota previa es 6.5. ?`Aprobar\'a?
+
+\textbf{Paso 2: Medir la distancia a todos los ejemplos conocidos.}\\
+KNN calcula qu\'e tan ``parecido'' es este estudiante a cada uno de los estudiantes en los datos de entrenamiento. La ``distancia'' se mide comparando los n\'umeros de cada variable.
+
+\textbf{Paso 3: Elegir los K vecinos m\'as cercanos.}\\
+Si K=3, el modelo selecciona los 3 estudiantes m\'as parecidos al nuevo caso.
+
+\textbf{Paso 4: Votar.}\\
+De esos 3 vecinos, 2 aprobaron y 1 no aprob\'o. La mayor\'ia gana.
+
+\textbf{Resultado:} El modelo predice que el estudiante \textbf{aprobar\'a}, con una confianza del 67\% (2 de 3 vecinos aprobaron).
+
+\begin{examplebox}[Analog\'ia cotidiana]
+Es como preguntar: ``?`Este restaurante es bueno?''. En vez de analizar el men\'u entero, le pregunt\'as a las 3 personas que m\'as se parecen a vos en gustos. Si 2 de 3 dicen que s\'i, vas.
+\end{examplebox}
+
+\subsection{?`Qu\'e es la K?}
+
+La K es simplemente \textbf{cu\'antos vecinos consultar}. Es un n\'umero que nosotros elegimos:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{K=1:} solo mira al vecino m\'as cercano. R\'apido pero inestable (un solo dato ruidoso puede enga\~nar al modelo).
+  \item \textbf{K=3:} mira los 3 m\'as cercanos. Buen equilibrio entre velocidad y estabilidad.
+  \item \textbf{K=7:} mira 7 vecinos. M\'as estable pero puede perder detalle si los datos son pocos.
+\end{itemize}
+
+No hay una K perfecta. Se prueba con distintos valores y se elige la que da mejores resultados.
+
+\subsection{Ventajas y limitaciones de KNN}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{X X}
+\toprule
+\textcolor{accentgreen}{\textbf{Ventajas}} & \textcolor{coral}{\textbf{Limitaciones}} \\
+\midrule
+F\'acil de entender y explicar & Se vuelve lento con muchos datos \\
+No necesita entrenamiento complejo & Sensible a datos irrelevantes \\
+Funciona bien con pocos datos & No funciona bien con muchas variables \\
+Permite ver \emph{por qu\'e} decidi\'o algo (los vecinos) & Necesita que los datos est\'en bien escalados \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{?`Qu\'e significa ``escalar'' los datos?}
+
+Si una variable va de 0 a 100 (asistencia) y otra va de 0 a 10 (nota), la primera dominar\'a las distancias simplemente por tener n\'umeros m\'as grandes. Para evitarlo, se \textbf{normalizan} los datos: se ajustan para que todas las variables tengan un rango similar (por ejemplo, de 0 a 1).
+
+Esto es como convertir pesos y metros a la misma escala antes de compararlos.
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{Otros modelos populares (explicados de forma simple)}
+
+KNN no es el \'unico algoritmo. Hay muchos otros, cada uno con su l\'ogica particular. Aqu\'i los m\'as comunes, explicados sin tecnicismos.
+
+\subsection{Regresi\'on Lineal}
+
+\begin{conceptbox}[Regresi\'on Lineal]
+Busca la mejor l\'inea recta que conecta las entradas con la salida. Es como trazar la l\'inea de tendencia en un gr\'afico de Excel.
+\end{conceptbox}
+
+\textbf{C\'omo funciona:} si queremos predecir el precio de una casa seg\'un su tama\~no, la regresi\'on lineal busca una f\'ormula tipo: \emph{precio = (peso $\times$ tama\~no) + base}. Encuentra los mejores valores de ``peso'' y ``base'' que minimicen los errores.
+
+\textbf{Cu\'ando usarla:} cuando la salida es un n\'umero y sospechas que hay una relaci\'on m\'as o menos proporcional entre las variables. Por ejemplo: m\'as metros cuadrados $\rightarrow$ mayor precio.
+
+\textbf{Ventaja:} muy r\'apida y f\'acil de interpretar. Puedes ver exactamente cu\'anto peso tiene cada variable.\\
+\textbf{Limitaci\'on:} solo funciona bien si la relaci\'on es aproximadamente una l\'inea recta.
+
+\subsection{\'Arboles de Decisi\'on}
+
+\begin{conceptbox}[\'Arbol de Decisi\'on]
+Toma decisiones haciendo preguntas de s\'i/no en secuencia, como un diagrama de flujo. Cada pregunta divide los datos en dos grupos.
+\end{conceptbox}
+
+\textbf{C\'omo funciona:} el modelo hace preguntas como ``?`Horas de estudio $>$ 4?''. Si s\'i, va por un camino. Si no, por otro. Sigue preguntando hasta llegar a una respuesta.
+
+\textbf{Ejemplo:}\\
+?`Horas de estudio $>$ 4? $\rightarrow$ S\'i $\rightarrow$ ?`Asistencia $>$ 70\%? $\rightarrow$ S\'i $\rightarrow$ \textbf{Aprueba}
+
+\textbf{Ventaja:} extremadamente f\'acil de entender y visualizar. Cualquier persona puede leer un \'arbol.\\
+\textbf{Limitaci\'on:} tiende a ``memorizar'' los datos de entrenamiento si el \'arbol crece demasiado.
+
+\subsection{Random Forest (Bosque Aleatorio)}
+
+\begin{conceptbox}[Random Forest]
+Crea muchos \'arboles de decisi\'on diferentes y los hace votar. La respuesta m\'as votada gana.
+\end{conceptbox}
+
+\textbf{C\'omo funciona:} en vez de confiar en un solo \'arbol (que puede equivocarse), crea 100 o m\'as \'arboles, cada uno entrenado con una parte distinta de los datos. Cuando llega un caso nuevo, cada \'arbol da su opini\'on y se elige la respuesta mayoritaria.
+
+\textbf{Analog\'ia:} es como preguntar a 100 personas en vez de a una sola. La opini\'on del grupo suele ser m\'as acertada que la de un individuo.
+
+\textbf{Ventaja:} muy preciso y robusto.\\
+\textbf{Limitaci\'on:} m\'as dif\'icil de interpretar (100 \'arboles no se leen f\'acil).
+
+\subsection{K-Means (para clustering)}
+
+\begin{conceptbox}[K-Means]
+Agrupa los datos en K grupos, donde cada grupo tiene un centro. Cada dato se asigna al centro m\'as cercano.
+\end{conceptbox}
+
+\textbf{C\'omo funciona:}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Elige K puntos al azar como centros iniciales.
+  \item Asigna cada dato al centro m\'as cercano.
+  \item Recalcula los centros como el promedio de su grupo.
+  \item Repite los pasos 2 y 3 hasta que los grupos se estabilicen.
+\end{enumerate}
+
+\textbf{Ejemplo:} si pedimos K=3 grupos de clientes, K-Means podr\'ia descubrir: ``compradores ocasionales'', ``compradores frecuentes baratos'' y ``compradores premium''.
+
+\textbf{Ventaja:} simple y r\'apido.\\
+\textbf{Limitaci\'on:} hay que decirle cu\'antos grupos buscar (K). Si elegimos mal, los grupos no tendr\'an sentido.
+
+\subsection{Redes Neuronales (menci\'on breve)}
+
+Las redes neuronales son modelos inspirados (muy libremente) en el cerebro humano. Est\'an formadas por capas de ``neuronas'' artificiales conectadas entre s\'i.
+
+Son el motor detr\'as del deep learning, que permite cosas como reconocer im\'agenes, traducir idiomas y generar texto (como ChatGPT).
+
+\textbf{No las veremos en detalle en esta gu\'ia.} Son mucho m\'as complejas y requieren grandes cantidades de datos y poder de c\'omputo. Pero es bueno saber que existen y que son una extensi\'on natural de lo que estamos aprendiendo.
+
+\subsection{Resumen de modelos}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{2.8cm} >{\centering}p{2.5cm} X >{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+\textbf{Modelo} & \textbf{Tipo} & \textbf{Idea central} & \textbf{Mejor para} \\
+\midrule
+KNN & Clasif./Regr. & Busca los vecinos m\'as parecidos & Pocos datos, explorar \\
+Reg. Lineal & Regresi\'on & Traza la mejor l\'inea recta & Relaciones proporcionales \\
+\'Arbol de Decisi\'on & Clasif./Regr. & Preguntas s\'i/no en cadena & Explicar decisiones \\
+Random Forest & Clasif./Regr. & Muchos \'arboles que votan & Precisi\'on alta \\
+K-Means & Clustering & Agrupa por cercan\'ia al centro & Descubrir segmentos \\
+Redes Neuronales & Todos & Capas de neuronas conectadas & Im\'agenes, texto, audio \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{?`C\'omo saber si un modelo funciona bien?}
+
+Entrenar un modelo no alcanza. Necesitamos medir si realmente aprendi\'o algo \'util.
+
+\subsection{Precisi\'on (Accuracy)}
+
+La m\'etrica m\'as simple para clasificaci\'on:
+
+\begin{keybox}[Precisi\'on]
+$$\text{Precisi\'on} = \frac{\text{Predicciones correctas}}{\text{Total de predicciones}} \times 100$$
+
+Si el modelo acert\'o 8 de 10 casos, su precisi\'on es del 80\%.
+\end{keybox}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{90--100\%:} Excelente. El modelo encontr\'o patrones muy claros.
+  \item \textbf{70--90\%:} Bueno. Funciona bien en la mayor\'ia de los casos.
+  \item \textbf{50--70\%:} Regular. Encuentra algunos patrones pero falla seguido.
+  \item \textbf{Menos de 50\%:} Malo. El modelo no aprendi\'o nada \'util (en un problema de 2 categor\'ias, 50\% es como tirar una moneda).
+\end{itemize}
+
+\subsection{R\textsuperscript{2} (R cuadrado)}
+
+Para regresi\'on, usamos R\textsuperscript{2}, que mide qu\'e tan bien la predicci\'on num\'erica se ajusta a los datos reales:
+
+\begin{keybox}[R\textsuperscript{2}]
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{R\textsuperscript{2} = 1 (100\%):} El modelo predice perfectamente.
+  \item \textbf{R\textsuperscript{2} = 0.7 (70\%):} El modelo explica el 70\% de la variaci\'on en los datos.
+  \item \textbf{R\textsuperscript{2} = 0 (0\%):} El modelo no predice nada \'util.
+\end{itemize}
+\end{keybox}
+
+\subsection{El error: no es un fracaso, es informaci\'on}
+
+Cuando un modelo se equivoca, eso nos dice algo valioso:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Si falla con pocos datos:} probablemente necesita m\'as ejemplos para aprender.
+  \item \textbf{Si falla con datos inconsistentes:} los datos tienen ruido o contradicciones.
+  \item \textbf{Si falla con datos abundantes:} quiz\'as el algoritmo no es el adecuado para ese problema, o las variables de entrada no son las correctas.
+\end{itemize}
+
+\begin{examplebox}[Lecci\'on clave]
+En Machine Learning, el error no significa que algo est\'a roto. Significa que hay algo que mejorar: m\'as datos, mejores variables, o un algoritmo diferente. \textbf{El error es la br\'ujula que gu\'ia la mejora.}
+\end{examplebox}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{?`Por qu\'e los datos importan m\'as que el algoritmo?}
+
+Esta es quiz\'as la lecci\'on m\'as importante de toda la gu\'ia.
+
+\subsection{El experimento mental}
+
+Imagin\'a dos escenarios:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Un algoritmo muy sofisticado (redes neuronales) con \textbf{10 ejemplos} de entrenamiento.
+  \item Un algoritmo simple (KNN) con \textbf{10{,}000 ejemplos} de entrenamiento.
+\end{enumerate}
+
+En la gran mayor\'ia de los casos, el segundo escenario gana. ?`Por qu\'e? Porque los datos son la materia prima del aprendizaje. Sin suficientes ejemplos, ni el mejor algoritmo puede encontrar patrones confiables.
+
+\subsection{M\'as datos = mejores patrones}
+
+\begin{warningbox}[Principio fundamental]
+Con pocos datos, el modelo puede confundir coincidencias con patrones reales. Con muchos datos, los patrones genuinos se vuelven claros y el ruido se diluye.
+\end{warningbox}
+
+Esto se puede observar directamente en la pr\'actica:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Entren\'a un modelo con \textbf{8 ejemplos}: precisi\'on baja e inestable.
+  \item Entren\'a el mismo modelo con \textbf{50 ejemplos}: la precisi\'on sube notablemente.
+  \item Entren\'a con \textbf{200 ejemplos}: la precisi\'on se estabiliza en un nivel alto.
+\end{itemize}
+
+Este efecto no es una casualidad: es una propiedad matem\'atica fundamental de c\'omo funcionan los algoritmos de aprendizaje.
+
+\subsection{No solo cantidad: tambi\'en calidad}
+
+Los datos tambi\'en pueden ser malos aunque sean muchos:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Datos con errores:} si la mitad de los datos tienen la etiqueta equivocada, el modelo aprender\'a mal.
+  \item \textbf{Datos sesgados:} si solo tenemos datos de estudiantes de una universidad, el modelo no funcionar\'a bien con estudiantes de otra.
+  \item \textbf{Datos irrelevantes:} si incluimos el color favorito del estudiante como variable de entrada para predecir si aprueba, estamos agregando ruido.
+  \item \textbf{Datos desbalanceados:} si 95 de 100 ejemplos son ``S\'i'' y solo 5 son ``No'', el modelo puede aprender a decir siempre ``S\'i'' y tener 95\% de precisi\'on sin haber aprendido nada.
+\end{itemize}
+
+\begin{keybox}[Resumen]
+\textbf{Un buen modelo necesita datos que sean:}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Suficientes:} cuantos m\'as ejemplos, mejor.
+  \item \textbf{Correctos:} las etiquetas deben ser precisas.
+  \item \textbf{Representativos:} deben cubrir la variedad del mundo real.
+  \item \textbf{Relevantes:} las variables deben tener relaci\'on con lo que queremos predecir.
+\end{enumerate}
+\end{keybox}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{Glosario completo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{>{\raggedright\bfseries}p{3.5cm} X}
+\toprule
+\textbf{T\'ermino} & \textbf{Definici\'on} \\
+\midrule
+Dato & Un fragmento de informaci\'on que describe algo del mundo real. Ejemplo: las horas que estudi\'o un alumno. \\
+
+Entrada (feature) & La informaci\'on que le damos al modelo para que tome una decisi\'on. Tambi\'en se llama caracter\'istica. \\
+
+Salida (target) & Lo que queremos que el modelo prediga. Es el resultado esperado. \\
+
+Etiqueta (label) & El nombre o categor\'ia de la salida. En nuestro caso: ``Aprob\'o'' o ``No aprob\'o''. \\
+
+Entrenamiento & El proceso en el que el modelo analiza muchos ejemplos para encontrar patrones que conecten las entradas con la salida. \\
+
+Predicci\'on & Cuando el modelo recibe un caso nuevo y da una respuesta basada en lo que aprendi\'o. \\
+
+Error & La diferencia entre lo que el modelo predijo y lo que realmente pas\'o. Mide cu\'anto se equivoc\'o. \\
+
+Precisi\'on (accuracy) & El porcentaje de predicciones correctas. Si acert\'o 8 de 10 casos, su precisi\'on es del 80\%. \\
+
+R\textsuperscript{2} & M\'etrica de regresi\'on que indica qu\'e porcentaje de la variaci\'on en los datos es explicada por el modelo. \\
+
+Clasificaci\'on & Tipo de problema donde la salida es una categor\'ia (ej: s\'i/no, tipo A/B/C). \\
+
+Regresi\'on & Tipo de problema donde la salida es un n\'umero continuo (ej: precio, nota). \\
+
+Clustering & T\'ecnica no supervisada que agrupa datos similares sin etiquetas previas. \\
+
+Supervisado & Tipo de aprendizaje donde los datos vienen con la respuesta correcta incluida. \\
+
+No supervisado & Tipo de aprendizaje donde los datos no tienen respuesta; el modelo descubre patrones solo. \\
+
+KNN & Algoritmo que clasifica un caso nuevo seg\'un lo que le pas\'o a sus vecinos m\'as parecidos. \\
+
+K (en KNN) & La cantidad de vecinos que el algoritmo consulta para tomar su decisi\'on. \\
+
+Normalizaci\'on & Ajustar los datos para que todas las variables tengan un rango similar, evitando que una domine a las otras. \\
+
+Overfitting & Cuando el modelo ``memoriza'' los datos de entrenamiento pero falla con datos nuevos. Aprende el ruido en vez de los patrones. \\
+
+Modelo & El resultado del entrenamiento: una funci\'on matem\'atica que puede recibir entradas y producir predicciones. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{?`Qu\'e sigue despu\'es de esta gu\'ia?}
+
+Esta gu\'ia te dio los fundamentos conceptuales. No sos un experto en ML, pero ahora entend\'es la l\'ogica de c\'omo aprende una m\'aquina. Esa base conceptual es lo m\'as importante.
+
+Si quer\'es seguir aprendiendo, estos son los pasos naturales:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Practicar con la plataforma interactiva:} us\'a las 3 fases del laboratorio para experimentar con datos reales y ver c\'omo cambian los resultados.
+  \item \textbf{Aprender Python b\'asico:} Python es el lenguaje m\'as usado en ML. No necesit\'as ser programador experto; con lo b\'asico alcanza.
+  \item \textbf{Explorar scikit-learn:} es una biblioteca de Python que tiene todos los algoritmos que vimos (KNN, regresi\'on lineal, \'arboles, etc.) listos para usar.
+  \item \textbf{Trabajar con datasets reales:} Kaggle (kaggle.com) tiene miles de datasets gratuitos con los que pod\'es practicar.
+  \item \textbf{Profundizar en estad\'istica b\'asica:} conceptos como media, varianza y correlaci\'on te van a ayudar mucho a entender por qu\'e los modelos funcionan como funcionan.
+\end{enumerate}
+
+\begin{examplebox}[Recordatorio final]
+Machine Learning no es magia ni requiere ser un genio. Es una herramienta que, como cualquier otra, se aprende practicando. Ya diste el primer paso m\'as importante: \textbf{entender la l\'ogica}.
+\end{examplebox}
+
+
+\vfill
+\begin{center}
+\textcolor{muted}{\small Clase Virtual $\cdot$ Introducci\'on a Machine Learning $\cdot$ 2026}
+\end{center}
+
+\end{document}
